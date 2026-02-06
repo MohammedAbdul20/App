@@ -40,16 +40,7 @@
 //   );
 // }
 
-
-import { useEffect, useState } from "react";
-import axios from "axios";
-
-
-export default function AllApplicants() {
-  const [applicants, setApplicants] = useState([]);
-  const [loaded, setLoaded] = useState(false);
-
-  // useEffect(() => {
+// useEffect(() => {
   //   axios
   //     .get("http://127.0.0.1:8000/applicants")
   //     .then((res) => {
@@ -60,6 +51,16 @@ export default function AllApplicants() {
   //       console.error("Error fetching applicants:", err);
   //     });
   // }, []);
+
+import { useEffect, useState } from "react";
+import axios from "axios";
+
+
+export default function AllApplicants() {
+  const [applicants, setApplicants] = useState([]);
+  const [loaded, setLoaded] = useState(false);
+
+  
   const fetchApplicants = async () => {
     const res = await axios.get(
       "http://127.0.0.1:8000/applicants"
@@ -127,7 +128,7 @@ export default function AllApplicants() {
       
       <br />
 
-      <button onClick={fetchApplicants}>
+      <button onClick={fetchApplicants} >
         Get Applicants
       </button>
       
