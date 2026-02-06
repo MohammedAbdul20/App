@@ -29,7 +29,7 @@ export default function CreateProfile() {
       <input name="email" placeholder="Email" onChange={handleChange} />
       <input name="phone" placeholder="Phone" onChange={handleChange} />
       <input name="status" placeholder="status" onChange={handleChange} />
-      <button type="submit">Create Profile</button>
+      <button type="submit" style={{marginLeft:'8px'}}>Create Profile</button>
     </form>
   );
 }

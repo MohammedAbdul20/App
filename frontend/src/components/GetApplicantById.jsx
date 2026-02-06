@@ -30,7 +30,7 @@ export default function GetApplicantById() {
         onChange={(e) => setId(e.target.value)}
       />
 
-      <button onClick={fetchApplicant}>Search</button>
+      <button onClick={fetchApplicant} style={{marginLeft:'8px'}}>Search</button>
 
       {error && <p style={{ color: "red" }}>{error}</p>}
 

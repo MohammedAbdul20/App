@@ -39,23 +39,34 @@
 //     </>
 //   );
 // }
+
+
 import { useEffect, useState } from "react";
 import axios from "axios";
 
+
 export default function AllApplicants() {
   const [applicants, setApplicants] = useState([]);
+  const [loaded, setLoaded] = useState(false);
 
-  useEffect(() => {
-    axios
-      .get("http://127.0.0.1:8000/applicants")
-      .then((res) => {
-        console.log("Applicants:", res.data); // DEBUG
-        setApplicants(res.data);
-      })
-      .catch((err) => {
-        console.error("Error fetching applicants:", err);
-      });
-  }, []);
+  // useEffect(() => {
+  //   axios
+  //     .get("http://127.0.0.1:8000/applicants")
+  //     .then((res) => {
+  //       console.log("Applicants:", res.data); // DEBUG
+  //       setApplicants(res.data);
+  //     })
+  //     .catch((err) => {
+  //       console.error("Error fetching applicants:", err);
+  //     });
+  // }, []);
+  const fetchApplicants = async () => {
+    const res = await axios.get(
+      "http://127.0.0.1:8000/applicants"
+    );
+    setApplicants(res.data);
+    setLoaded(true);
+  };
 
   const deleteApplicant = async (id) => {
   if (!window.confirm("Are you sure?")) return;
@@ -67,22 +78,32 @@ export default function AllApplicants() {
 
 
   return (
-    <div style={{ padding: "20px" }}>
+    <div style={{ padding: "30px" }}>
       <h2>All Applicants</h2>
+      
+      {/* <button onClick={fetchApplicants}>
+        Get Applicants
+      </button> */}
+
+      {!loaded && <p>Click the button to load applicants</p>}
+
+      {/* {loaded && applicants.length === 0 && (
+        <p>No applicants found</p>
+      )} */}
 
       {applicants.length === 0 ? (
-        <p>No applicants found</p>
+        <p> - </p>
       ) : (
-        <table border="1" cellPadding="10">
-          <thead>
-            <tr>
+        <table  cellPadding="10">
+          <thead style={{backgroundColor: "blue", border : "1px solid #ddd"} }>
+            <tr >
               <th>ID</th>
               <th>Name</th>
               <th>Email</th>
               <th>Phone</th>
               <th>Status</th>
               <th>Created At</th>
-              <th>Actions</th>
+              <th style={{backgroundColor:"green"}}>Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -103,6 +124,13 @@ export default function AllApplicants() {
           </tbody>
         </table>
       )}
+      
+      <br />
+
+      <button onClick={fetchApplicants}>
+        Get Applicants
+      </button>
+      
     </div>
   );
 }

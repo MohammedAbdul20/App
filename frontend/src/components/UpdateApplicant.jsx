@@ -33,7 +33,7 @@ export default function UpdateApplicant() {
       <input name="phone" placeholder="Phone" onChange={handleChange} />
       <input name="status" placeholder="Status" onChange={handleChange} />
 
-      <button onClick={updateApplicant}>Update</button>
+      <button onClick={updateApplicant} style={{marginLeft:'8px'}}>Update</button>
     </div>
   );
 }
