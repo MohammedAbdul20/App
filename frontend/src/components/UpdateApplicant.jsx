@@ -1,3 +1,12 @@
+const btnPrimary = {
+    backgroundColor: "#007bff",
+    color: "white",
+    border: "none",
+    padding: "8px 12px",
+    borderRadius: "4px",
+    marginLeft:'8px'
+  };
+
 import { useState } from "react";
 import axios from "axios";
 
@@ -26,11 +35,11 @@ export default function UpdateApplicant() {
     <div style={{ marginTop: "30px" }}>
       <h2>Update Applicant</h2>
 
-      <input placeholder="ID" onChange={(e) => setId(e.target.value)} />
+      <input placeholder="ID" onChange={(e) => setId(e.target.value)} style={{marginRight:'6px'}} />
 
-      <input name="name" placeholder="Name" onChange={handleChange} />
-      <input name="email" placeholder="Email" onChange={handleChange} />
-      <input name="phone" placeholder="Phone" onChange={handleChange} />
+      <input name="name" placeholder="Name" onChange={handleChange} style={{marginRight:'6px'}} />
+      <input name="email" placeholder="Email" onChange={handleChange} style={{marginRight:'6px'}} />
+      <input name="phone" placeholder="Phone" onChange={handleChange} style={{marginRight:'6px'}}/>
       <input name="status" placeholder="Status" onChange={handleChange} />
 
       <button onClick={updateApplicant} style={{marginLeft:'8px'}}>Update</button>

@@ -1,3 +1,25 @@
+ const styles = {
+  table: {
+    width: "100%",
+    borderCollapse: "collapse",
+  },
+  };
+
+  const btnPrimary = {
+    backgroundColor: "#007bff",
+    color: "white",
+    border: "none",
+    padding: "8px 12px",
+    borderRadius: "4px",
+  };
+
+  const btnDanger = {
+    backgroundColor: "#dc3545",
+    color: "white",
+    border: "none",
+    padding: "6px 10px",
+    borderRadius: "4px",
+  };
 // import { useEffect, useState } from "react";
 // import axios from "axios";
 
@@ -78,8 +100,9 @@ export default function AllApplicants() {
   };
 
 
+
   return (
-    <div style={{ padding: "30px" }}>
+    <div style={{ padding: "10px" }}>
       <h2>All Applicants</h2>
       
       {/* <button onClick={fetchApplicants}>
@@ -93,34 +116,64 @@ export default function AllApplicants() {
       )} */}
 
       {applicants.length === 0 ? (
-        <p> - </p>
+        <p> zero rows right now click the button</p>
       ) : (
-        <table  cellPadding="10">
-          <thead style={{backgroundColor: "blue", border : "1px solid #ddd"} }>
-            <tr >
-              <th>ID</th>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Phone</th>
-              <th>Status</th>
-              <th>Created At</th>
-              <th style={{backgroundColor:"green"}}>Actions</th>
-            </tr>
+        // <table  cellPadding="10" >
+        //   <thead style={{backgroundColor: "	#ADD8E6",border : "1px solid #000" } }>
+        //     <tr  >
+        //       <th>ID</th>
+        //       <th>Name</th>
+        //       <th>Email</th>
+        //       <th>Phone</th>
+        //       <th>Status</th>
+        //       <th>Created At</th>
+        //       <th style={{backgroundColor:"green"}}>Actions</th>
+        //     </tr>
+        //   </thead>
+        //   <tbody>
+        //     {applicants.map((a) => (
+        //       <tr key={a.id} style={{ color:'black', fontWeight: '400',}}>
+        //         <td>{a.id}</td>
+        //         <td>{a.name}</td>
+        //         <td>{a.email}</td>
+        //         <td>{a.phone}</td>
+        //         <td>{a.status}</td>
+        //         <td>{new Date(a.created_at).toLocaleString()}</td>
+        //         <td><button onClick={() => deleteApplicant(a.id)}>
+        //           Delete
+        //         </button>
+        //         </td>
+        //       </tr>
+        //     ))}
+        //   </tbody>
+        // </table>
+        <table style={styles.table}>
+          <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th style={{textAlign:'center'}}>Action</th>
+          </tr>
           </thead>
           <tbody>
-            {applicants.map((a) => (
-              <tr key={a.id}>
-                <td>{a.id}</td>
-                <td>{a.name}</td>
-                <td>{a.email}</td>
-                <td>{a.phone}</td>
-                <td>{a.status}</td>
-                <td>{new Date(a.created_at).toLocaleString()}</td>
-                <td><button onClick={() => deleteApplicant(a.id)}>
+            {applicants.map((a, index) => (
+            <tr key={a.id} style={{ background: index % 2 === 0 ? "#f9f9f9" : "white", textAlign:'center'}}>
+              <td>{a.id}</td>
+              <td>{a.name}</td>
+              <td>{a.email}</td>
+              <td>{a.phone}</td>
+              <td>{a.status}</td>
+              <td>{new Date(a.created_at).toLocaleString()}</td>
+              <td>
+                <button style={btnDanger} onClick={() => deleteApplicant(a.id)}>
                   Delete
                 </button>
-                </td>
-              </tr>
+              </td>
+            </tr>
             ))}
           </tbody>
         </table>

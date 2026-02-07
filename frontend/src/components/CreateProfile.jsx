@@ -23,13 +23,33 @@ export default function CreateProfile() {
     }
   };
 
+  const btnPrimary = {
+  backgroundColor: "#007bff",
+  color: "white",
+  border: "none",
+  padding: "8px 14px",
+  borderRadius: "4px",
+  cursor: "pointer",
+};
+
   return (
-    <form onSubmit={submitForm}>
-      <input name="name" placeholder="Name" onChange={handleChange} />
-      <input name="email" placeholder="Email" onChange={handleChange} />
-      <input name="phone" placeholder="Phone" onChange={handleChange} />
-      <input name="status" placeholder="status" onChange={handleChange} />
-      <button type="submit" style={{marginLeft:'8px'}}>Create Profile</button>
+    // <form onSubmit={submitForm}>
+    //   <input name="name" placeholder="Name" onChange={handleChange} style={{marginRight:'2px'}} />
+    //   <input name="email" placeholder="Email" onChange={handleChange} style={{marginRight:'2px'}} />
+    //   <input name="phone" placeholder="Phone" onChange={handleChange} style={{marginRight:'2px'}} />
+    //   <input name="status" placeholder="status" onChange={handleChange} />
+    //   <button type="submit" style={{marginLeft:'8px', backgroundColor:'#68c3df', color:'white'}}>Create Profile</button>
+    // </form>
+    <form onSubmit={submitForm} style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+        <input name="name" placeholder="Name" onChange={handleChange} required />
+        <input name="email" placeholder="Email" onChange={handleChange} required />
+        <input name="phone" placeholder="Phone" onChange={handleChange} />
+        <input name="status" placeholder="Status" onChange={handleChange} />
+
+        <button type="submit" style={btnPrimary}>
+          Create Profile
+        </button>
     </form>
+
   );
 }
